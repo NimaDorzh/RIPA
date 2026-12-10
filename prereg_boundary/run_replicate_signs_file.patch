@@ -1,0 +1,15 @@
+diff --git a/bench/run_replicate.py b/bench/run_replicate.py
+index a2277e4..d6f007f 100644
+--- a/bench/run_replicate.py
++++ b/bench/run_replicate.py
+@@ -81,7 +81,10 @@ def main():
+     ap.add_argument("--modes", default="none")
+     ap.add_argument("--max-seconds", type=float, default=240.0)
+     ap.add_argument("--out", default="bench/results")
++    ap.add_argument("--signs-file", help="JSON object {sign_id: text}; adds to (or overrides) the built-in signs")
+     a = ap.parse_args()
++    if a.signs_file:
++        SIGNS.update(json.loads(Path(a.signs_file).read_text(encoding="utf-8")))
+     if a.planner == "meta" and not meta_configured():
+         raise SystemExit("META_API_* not configured")
+     signs = [s for s in a.signs.split(",") if s]
