@@ -1,7 +1,7 @@
 # Pre-registration: boundary redefinition vs. temporary absence (RIPA v2, Testbed B)
 
 Written 2026-12-10, before any run of the texts below. Commit this file and its companions **before** the first API call
-and record the commit hash here: `________`.
+and record the commit hash here: `ae7e254`.
 
 ## Why this test
 
